@@ -373,8 +373,41 @@ footer a{color:var(--shell)}
 .hero-img.illu{object-position:50% 40%}
 
 </style>
+<!-- metrika:start -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=115147174","ym");
+ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+(function(){
+  var ID=115147174, p=location.pathname.replace(/^\/|\/$/g,''), lang=/(^|\/)en(\/|$)/.test(p)?'en':'ru';
+  var tour=p.replace(/(^|\/)en$/,'').replace(/\/en\//,'/')||'hub';
+  function g(name,extra){var o={tour:tour,lang:lang};for(var k in extra)o[k]=extra[k];try{ym(ID,'reachGoal',name,o);}catch(e){}}
+  try{ym(ID,'params',{tour:tour,lang:lang});}catch(e){}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a'); if(!a) return;
+    var h=a.getAttribute('href')||'', sec=(a.closest('section,header,footer,.mcta')||{}).id||'';
+    if(/t\.me\//.test(h)) g('tg_click',{block:sec||'other'});
+    else if(/instagram\.com\//.test(h)) g('ig_click',{block:sec||'other'});
+    else if(h==='#book') g('cta_book',{block:a.closest('.mcta')?'sticky':(sec||'other')});
+    else if(a.closest('.card')) g('tour_card',{to:h.replace(/^https?:\/\/[^/]+\//,'')});
+    else if(a.closest('.lang')&&/en\/?$/.test(h)) g('lang_en');
+  },true);
+  document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.matches('details')&&e.target.open)g('faq_open');},true);
+  function io(){if(!('IntersectionObserver' in window))return;
+    [['price','price_view'],['book','book_view']].forEach(function(x){
+      var el=document.getElementById(x[0]); if(!el) return; var done=false;
+      new IntersectionObserver(function(es,o){es.forEach(function(en){if(en.isIntersecting&&!done){done=true;g(x[1]);o.disconnect();}});},{rootMargin:'-45% 0px -45% 0px'}).observe(el);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',io);else io();
+})();
+</script>
+<!-- metrika:end -->
 </head>
 <body>
+<!-- metrika-ns:start --><noscript><div><img src="https://mc.yandex.ru/watch/115147174" style="position:absolute; left:-9999px;" alt=""></div></noscript><!-- metrika-ns:end -->
 
 <header class="nav" id="nav">
   <div class="nav-in">
