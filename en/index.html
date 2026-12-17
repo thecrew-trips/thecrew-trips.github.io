@@ -226,13 +226,20 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
 (function(){
   var ID=115147174, p=location.pathname.replace(/^\/|\/$/g,''), lang=/(^|\/)en(\/|$)/.test(p)?'en':'ru';
   var tour=p.replace(/(^|\/)en$/,'').replace(/\/en\//,'/')||'hub';
-  function g(name,extra){var o={tour:tour,lang:lang};for(var k in extra)o[k]=extra[k];try{ym(ID,'reachGoal',name,o);}catch(e){}}
+  function g(name,extra,cb){var o={tour:tour,lang:lang};for(var k in extra)o[k]=extra[k];try{ym(ID,'reachGoal',name,o,cb);}catch(e){if(cb)cb();}}
+  var touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+  function out(e,a,name,extra){
+    if(!touch||e.defaultPrevented||e.metaKey||e.ctrlKey){g(name,extra);return;}
+    e.preventDefault(); var h=a.href, done=false;
+    function go(){if(done)return;done=true;location.href=h;}
+    g(name,extra,go); setTimeout(go,400);
+  }
   try{ym(ID,'params',{tour:tour,lang:lang});}catch(e){}
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a'); if(!a) return;
     var h=a.getAttribute('href')||'', sec=(a.closest('section,header,footer,.mcta')||{}).id||'';
-    if(/t\.me\//.test(h)) g('tg_click',{block:sec||'other'});
-    else if(/instagram\.com\//.test(h)) g('ig_click',{block:sec||'other'});
+    if(/t\.me\//.test(h)) out(e,a,'tg_click',{block:sec||'other'});
+    else if(/instagram\.com\//.test(h)) out(e,a,'ig_click',{block:sec||'other'});
     else if(h==='#book') g('cta_book',{block:a.closest('.mcta')?'sticky':(sec||'other')});
     else if(a.closest('.card')) g('tour_card',{to:h.replace(/^https?:\/\/[^/]+\//,'')});
     else if(a.closest('.lang')&&/en\/?$/.test(h)) g('lang_en');
