@@ -168,7 +168,6 @@
 "Помощь с подготовкой: билеты, вещи, страховка": "Help with preparation: tickets, packing, insurance",
 "Фото и видео из поездки": "Photos and videos from the trip",
 "Не включено": "Not included",
-"~550 € без авиабилетов и визы": "~550 € excluding flights and visa",
 "Трансфер из аэропорта и обратно": "Airport transfer both ways",
 "Продукты на борт": "Food on board",
 "Ужины в ресторанах": "Dinners in restaurants",
@@ -257,5 +256,7 @@
 "The Crew. Яхтинг в Италии, август 2027": "The Crew. Yachting in Italy, August 2027",
 "Просмотр фото": "Photo viewer",
 "Закрыть": "Close",
-"Снимаю с борта яхты": "Taking photos from the yacht"
+"Снимаю с борта яхты": "Taking photos from the yacht",
+"Отдельно, не входит в ~650 €": "Separate, not part of the ~€650",
+"~650 €": "~€650"
 }
