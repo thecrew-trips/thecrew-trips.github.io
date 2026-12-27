@@ -375,11 +375,14 @@ footer a{color:var(--shell)}
 </style>
 <!-- metrika:start -->
 <script>
+// свои заходы (Марк, Катя) не считаем: включается на странице /me/
+var crewMe=false;try{crewMe=localStorage.getItem('crew_me')==='1'}catch(e){}
+if(crewMe){window.ym=function(){var c=arguments[arguments.length-1];if(typeof c==='function')c()}}else{
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
 for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
 k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
 (window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=115147174","ym");
-ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});}
 (function(){
   var ID=115147174, p=location.pathname.replace(/^\/|\/$/g,''), lang=/(^|\/)en(\/|$)/.test(p)?'en':'ru';
   var tour=p.replace(/(^|\/)en$/,'').replace(/\/en\//,'/')||'hub';
@@ -579,7 +582,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
 </a>
     </div>
     <div class="car-ctl tours-ctl">
-      <span class="count" id="toursg-count">1 / 9</span>
+      <span class="count" id="toursg-count">1 / 8</span>
       <div class="car-btns">
         <button class="circ" data-scroll="toursg" data-dir="-1" aria-label="Previous trip"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button class="circ" data-scroll="toursg" data-dir="1" aria-label="Next trip"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -612,8 +615,12 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
     b.addEventListener('click', function(){ var el = document.getElementById(b.dataset.scroll); el.scrollBy({left: step(el) * +b.dataset.dir, behavior:'smooth'}); });
   });
   function idx(el){ return Math.round(el.scrollLeft / step(el)); }
-  ['gal','whyg','yg','toursg'].forEach(function(id){ var el = document.getElementById(id), c = document.getElementById(id + '-count'); if (!el || !c) return;
+  ['gal','whyg','yg'].forEach(function(id){ var el = document.getElementById(id), c = document.getElementById(id + '-count'); if (!el || !c) return;
     el.addEventListener('scroll', function(){ var k = idx(el); if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) k = el.children.length - 1; c.textContent = Math.min(k + 1, el.children.length) + ' / ' + el.children.length; }, {passive:true}); });
+  // счётчик других поездок: какие карточки видно сейчас
+  (function(){ var el = document.getElementById('toursg'), c = document.getElementById('toursg-count'); if (!el || !c) return;
+    function upd(){ var n = el.children.length, s = step(el), vis = Math.max(1, Math.min(n, Math.floor((el.clientWidth - 20) / s))), a = Math.min(idx(el), n - vis); if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) a = n - vis; c.textContent = (vis > 1 ? (a + 1) + '–' + (a + vis) : a + 1) + ' / ' + n; }
+    el.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd(); })();
 })();
 </script>
 </body>

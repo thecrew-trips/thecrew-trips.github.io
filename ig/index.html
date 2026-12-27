@@ -6,11 +6,14 @@
 <script>location.replace("/?utm_source=instagram&utm_medium=bio");</script>
 <!-- metrika:start -->
 <script>
+// свои заходы (Марк, Катя) не считаем: включается на странице /me/
+var crewMe=false;try{crewMe=localStorage.getItem('crew_me')==='1'}catch(e){}
+if(crewMe){window.ym=function(){var c=arguments[arguments.length-1];if(typeof c==='function')c()}}else{
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
 for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
 k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
 (window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=115147174","ym");
-ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});}
 (function(){
   var ID=115147174, p=location.pathname.replace(/^\/|\/$/g,''), lang=/(^|\/)en(\/|$)/.test(p)?'en':'ru';
   var tour=p.replace(/(^|\/)en$/,'').replace(/\/en\//,'/')||'hub';

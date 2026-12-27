@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Свои заходы | The Crew</title>
+<style>*{box-sizing:border-box;margin:0}body{min-height:100svh;display:grid;place-items:center;padding:24px;background:#EEF3F1;color:#17323F;font:400 17px/1.55 system-ui,sans-serif}main{width:100%;max-width:420px;background:#FBF8F3;border-radius:22px;padding:28px}h1{font:700 28px/1.1 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:-.03em;margin-bottom:12px}p+p{margin-top:10px}button,a{display:block;width:100%;margin-top:14px;padding:16px;border-radius:99px;border:1px solid #17323F;background:none;color:inherit;font:600 16px/1 system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}a{background:#17323F;color:#FBF8F3;margin-top:22px}</style></head>
+<body><main><h1 id="h"></h1><p id="p"></p><a href="/">На главную</a><button id="b" type="button"></button></main>
+<script>
+(function(){
+  var K='crew_me', $=function(i){return document.getElementById(i)};
+  function get(){try{return localStorage.getItem(K)==='1'}catch(e){return null}}
+  function set(on){try{on?localStorage.setItem(K,'1'):localStorage.removeItem(K)}catch(e){}}
+  function show(){var on=get();
+    $('h').textContent=on?'Твои заходы не считаются':'Твои заходы считаются';
+    $('p').textContent=on?'Метрика больше не видит этот браузер на всех страницах The Crew. В другом браузере, на другом устройстве и внутри Instagram открой эту страницу ещё раз.':'Метрика учитывает этот браузер как обычного посетителя.';
+    $('b').textContent=on?'Снова считать':'Не считать мои заходы';}
+  $('b').onclick=function(){set(!get());show()};
+  set(true); show();
+})();
+</script></body></html>
