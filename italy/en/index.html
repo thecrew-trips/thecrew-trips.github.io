@@ -388,6 +388,22 @@ footer a{color:var(--shell)}
 @media(max-width:760px){.route-sub{margin-bottom:18px}.rm-sea{height:clamp(410px,calc(100svh - 208px),550px)}.route-days{margin-top:44px;margin-bottom:18px;scroll-margin-top:120px}
 .rm-tip{left:10px;right:10px;bottom:10px;width:auto;border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}.rm-bar{grid-column:1/-1;margin-bottom:8px}.rm-tip strong{font-size:22px;margin:1px 0 3px}.rm-tip .rm-dt{font-size:13px}.rm-tip p{font-size:14px}.rm-nav{grid-column:1/-1;margin-top:10px}.rm-lb.rm-sm{display:none}}
 @media(max-width:380px){.rm-tip{column-gap:8px}.rm-tip p{font-size:13px}}
+/* все туры: кнопка в шапке и список */
+.tm-b{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:999px;border:1px solid currentColor;font-size:14px;font-weight:600;line-height:1;white-space:nowrap;transition:background .2s}.tm-b svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4}
+.tm-b:hover{background:rgba(255,255,255,.18)}.nav.solid .tm-b:hover{background:var(--lagoon-lt)}
+.nav .lang{order:0}
+.tm{position:fixed;inset:auto;left:max(22px,calc((100vw - var(--wrap))/2 + 22px));top:66px;width:440px;max-height:calc(100svh - 86px);border:0;border-radius:22px;background:var(--shell);color:var(--ink);overflow:hidden;box-shadow:0 24px 60px rgba(15,30,40,.3)}
+.tm[open]{display:flex;flex-direction:column;animation:tm .22s ease-out}.tm::backdrop{background:rgba(15,30,40,.45)}@keyframes tm{from{opacity:0;transform:translateY(-8px)}}
+.tm-h{display:flex;align-items:center;justify-content:space-between;padding:16px 14px 10px 20px;flex:none}.tm-h h2{font-size:22px}.tm-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.tm-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}.tm-x:hover{background:var(--mist)}
+.tm-l{overflow-y:auto;overscroll-behavior:contain;padding:0 10px 10px}
+.tm-i{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 10px 7px 8px;border-radius:16px;text-decoration:none;line-height:1.3}a.tm-i:hover{background:var(--mist)}
+.tm-i img{width:56px;height:56px;border-radius:12px}.tm-i b{display:block;font-weight:600;font-size:16px}.tm-i small{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-2);white-space:nowrap}.tm-i small::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tm-p{font-size:15px;font-weight:600;text-align:right;white-space:nowrap}.tm-p.s{font-size:13px;font-weight:400;color:var(--ink-2)}.tm-i[aria-current]{background:var(--lagoon-lt)}
+.tm-f{flex:none;margin:0 20px;padding:14px 0 18px;border-top:1px solid var(--line);font-size:15px}
+@media (max-width:760px){.tm{left:0;right:0;top:auto;bottom:0;width:100%;max-width:none;max-height:88svh;border-radius:22px 22px 0 0}@keyframes tm{from{transform:translateY(40px);opacity:0}}.tm-f{padding-bottom:max(18px,env(safe-area-inset-bottom))}.nav-in{gap:8px 12px}}
+@media (min-width:761px) and (max-width:980px){.nav-in{gap:12px}.nav-links{gap:2px}.nav-links a{font-size:14px;padding:8px 8px}.nav-links a.cta{padding:8px 12px}}
+@media (min-width:761px) and (max-width:800px){.nav-in{gap:9px}.nav-links a{font-size:13.5px;padding:8px 6px}}
+@media (max-width:380px){.tm-i{gap:10px}.tm-i small,.tm-p.s{font-size:12.5px}.tm-b{padding:0 11px;font-size:13px}.lang a{padding:6px 7px}}
 </style>
 <!-- metrika:start -->
 <script>
@@ -417,7 +433,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
     if(/t\.me\//.test(h)) out(e,a,'tg_click',{block:sec||'other'});
     else if(/instagram\.com\//.test(h)) out(e,a,'ig_click',{block:sec||'other'});
     else if(h==='#book') g('cta_book',{block:a.closest('.mcta')?'sticky':(sec||'other')});
-    else if(a.closest('.card')) g('tour_card',{to:h.replace(/^https?:\/\/[^/]+\//,'')});
+    else if(a.closest('.card,.tm-i')) g('tour_card',{to:h.replace(/^https?:\/\/[^/]+\//,''),from:a.closest('.tm-i')?'menu':'card'});
     else if(a.closest('.lang')&&/en\/?$/.test(h)) g('lang_en');
   },true);
   document.addEventListener('toggle',function(e){if(e.target.matches&&e.target.matches('details')&&e.target.open)g('faq_open');},true);
@@ -438,6 +454,7 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="logo" href="https://thecrew-trips.github.io/en/">The Crew</a>
+    <button class="tm-b" id="tm-b" type="button" aria-haspopup="dialog" aria-expanded="false">All trips<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
     <span class="lang"><a href="../" hreflang="ru" lang="ru">RU</a><a aria-current="page">EN</a></span>
     <nav class="nav-links" aria-label="Sections">
       <a href="#route">Route</a>
@@ -981,6 +998,28 @@ $('bar').innerHTML='<i></i>'.repeat(8);
 $('all').onclick=()=>sel(0);$('back').onclick=e=>{if(!e.currentTarget.hasAttribute('aria-disabled'))sel(cur-1)};$('more').onclick=e=>{if(!e.currentTarget.hasAttribute('aria-disabled'))sel(cur==8?0:cur+1)};
 const ro=new ResizeObserver(()=>{if(bx){v=fit(...bx);draw()}});sel(0);v=fit(...ALL);ro.observe(sea);
 }
+</script>
+<dialog class="tm" id="tm" aria-labelledby="tm-t"><div class="tm-h"><h2 id="tm-t">All trips</h2><button class="tm-x" id="tm-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="tm-l">
+<a class="tm-i" href="https://thecrew-trips.github.io/cape-town/en/" style="--c:#E9B3A8"><img src="../assets/img/tour-capetown-s.webp" alt="" loading="lazy" width="56" height="56"><span><b>Cape Town</b><small>5–12 February 2027</small></span><span class="tm-p">€2,300</span></a>
+<a class="tm-i" href="https://thecrew-trips.github.io/turkey/en/" style="--c:#7FC8C2"><img src="../assets/img/tour-turkey-s.webp" alt="" loading="lazy" width="56" height="56"><span><b>Yachting in Turkey</b><small>15–22 May 2027</small></span><span class="tm-p">€1,390</span></a>
+<a class="tm-i" href="https://thecrew-trips.github.io/namibia/en/" style="--c:#D9865E"><img src="../assets/img/tour-namibia-s.webp" alt="" loading="lazy" width="56" height="56"><span><b>Namibia</b><small>12–21 June 2027</small></span><span class="tm-p s">at cost price</span></a>
+<div class="tm-i" aria-current="page" style="--c:#B59BD0"><img src="../assets/img/tour-italy-s.webp" alt="" loading="lazy" width="56" height="56"><span><b>Yachting in Italy</b><small>21–28 August 2027</small></span><span class="tm-p s">You’re here</span></div>
+<a class="tm-i" href="https://thecrew-trips.github.io/mauritius/en/" style="--c:#7DA7D9"><img src="../assets/img/tour-mauritius-s.webp" alt="" loading="lazy" width="56" height="56"><span><b>Mauritius</b><small>4–13 September 2027</small></span><span class="tm-p">€2,600</span></a>
+<a class="tm-i" href="https://thecrew-trips.github.io/turkey/september/en/" style="--c:#5FB3AC"><img src="../assets/img/tour-turkey-sep-s.webp" alt="" loading="lazy" width="56" height="56"><span><b>Yachting in Turkey</b><small>25 Sep – 2 Oct 2027</small></span><span class="tm-p">€1,390</span></a>
+<a class="tm-i" href="https://thecrew-trips.github.io/turkey/october/en/" style="--c:#4E9C96"><img src="../assets/img/tour-turkey-oct-s.webp" alt="" loading="lazy" width="56" height="56"><span><b>Yachting in Turkey</b><small>2–9 October 2027</small></span><span class="tm-p">€1,390</span></a>
+<a class="tm-i" href="https://thecrew-trips.github.io/japan/autumn/en/" style="--c:#E58F7A"><img src="../assets/img/tour-japan-autumn-s.webp" alt="" loading="lazy" width="56" height="56"><span><b>Japan in autumn</b><small>27 Nov – 6 Dec 2027</small></span><span class="tm-p s">Coming soon</span></a>
+<a class="tm-i" href="https://thecrew-trips.github.io/en/" style="--c:#E9C46A"><img src="../assets/img/tour-newyear-s.webp" alt="" loading="lazy" width="56" height="56"><span><b>New Year trip</b><small>30 Dec – 8 Jan</small></span><span class="tm-p s">Coming soon</span></a>
+</div><p class="tm-f"><a href="https://thecrew-trips.github.io/en/">Go to the home page</a></p></dialog>
+<script>
+(function(){ var d=document.getElementById('tm'), b=document.getElementById('tm-b');
+  function shut(){ d.close(); }
+  b.onclick=function(){ d.showModal(); document.documentElement.style.overflow='hidden'; b.setAttribute('aria-expanded','true'); try{ym(115147174,'reachGoal','tours_menu')}catch(e){} };
+  d.addEventListener('close',function(){ document.documentElement.style.overflow=''; b.setAttribute('aria-expanded','false'); });
+  document.getElementById('tm-x').onclick=shut;
+  d.addEventListener('click',function(e){ if(e.target===d) shut(); });
+  window.addEventListener('pageshow',function(e){ if(e.persisted&&d.open) shut(); });
+})();
 </script>
 </body>
 </html>
