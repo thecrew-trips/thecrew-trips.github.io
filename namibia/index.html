@@ -635,9 +635,9 @@ ym(115147174,"init",{ssr:true,webvisor:true,clickmap:true,referrer:document.refe
   function idx(el){ return Math.round(el.scrollLeft / step(el)); }
   ['gal','whyg','yg'].forEach(function(id){ var el = document.getElementById(id), c = document.getElementById(id + '-count'); if (!el || !c) return;
     el.addEventListener('scroll', function(){ var k = idx(el); if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) k = el.children.length - 1; c.textContent = Math.min(k + 1, el.children.length) + ' / ' + el.children.length; }, {passive:true}); });
-  // счётчик других поездок: какие карточки видно сейчас
+  // счётчик других поездок: номер шага, последний шаг = последняя карточка
   (function(){ var el = document.getElementById('toursg'), c = document.getElementById('toursg-count'); if (!el || !c) return;
-    function upd(){ var n = el.children.length, s = step(el), vis = Math.max(1, Math.min(n, Math.floor((el.clientWidth - 20) / s))), a = Math.min(idx(el), n - vis); if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) a = n - vis; c.textContent = (vis > 1 ? (a + 1) + '–' + (a + vis) : a + 1) + ' / ' + n; }
+    function upd(){ var n = el.children.length, s = step(el), vis = Math.max(1, Math.min(n, Math.floor((el.clientWidth - 20) / s))), a = Math.min(idx(el), n - vis); if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 4) a = n - vis; c.textContent = (a + 1) + ' / ' + (n - vis + 1); }
     el.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd(); })();
 })();
 </script>
